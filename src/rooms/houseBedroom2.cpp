@@ -154,12 +154,14 @@ void HouseBedroom2::loadDay6(){
     case 3:
     case 4:
     case 5:
+    case 6:
     case 9:
     case 10:
     case 11:
     case 12:
     case 13:
-    default: // A,B,C,D,E,I,J,K,L,M variant
+    case 14:
+    default: // A,B,C,D,E,F,I,J,K,L,M,N variant
         bg->set_item(bn::regular_bg_items::bg_house_3_i);
         break;
     }
