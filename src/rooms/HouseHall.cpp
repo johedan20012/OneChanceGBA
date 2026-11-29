@@ -137,7 +137,21 @@ void HouseHall::loadDay5(){
 }
 
 void HouseHall::loadDay6(){
+    npc.reset();
+
     switch(Room::variant){
+    case 6:
+    case 14: // F,N variant
+        bg->set_item(bn::regular_bg_items::bg_house_2j);
+        if(player.carryingMolly()) break;
+        npc = bn::sprite_items::molly.create_sprite(-42,41,1);
+        npc->setHorizontalFlip(true);
+        npc->setVisibility(true);
+        {
+            DialogTrigger* dialog = new DialogTrigger(global_var,bn::fixed_rect(0,0,50,64),false);
+            npc->addDialog(dialog);
+        }
+        break;
     case 5:
     case 13: // E,M variant
         bg->set_item(bn::regular_bg_items::bg_house_2j);
@@ -153,8 +167,6 @@ void HouseHall::loadDay6(){
         bg->set_item(bn::regular_bg_items::bg_house_2i);
         break;
     }
-
-    npc->setVisibility(false);
 }
 
 bn::optional<RoomExit> HouseHall::update(){
@@ -162,6 +174,10 @@ bn::optional<RoomExit> HouseHall::update(){
 
     if(global_var.currentDay() <= 2 && npc) npc->lookAt(player.getPos(),true);
     if(npc) npc->checkDialog(player.boundaries());
+    if(global_var.currentDay() == 6 && npc && npc->dialogTriggered()){
+        npc.reset();
+        player.carryMolly(true);
+    }
 
     Room::updateExitsInfo();
     Room::update();

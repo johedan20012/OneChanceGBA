@@ -122,7 +122,9 @@ void HouseBathroom::loadDay6(){
 
     switch(Room::variant){
     case 5:
-    case 13: // E,M variant
+    case 6:
+    case 13:
+    case 14: // E,F,M,N variant
         bg->set_item(bn::regular_bg_items::bg_house_4_d);
         break;
     default:

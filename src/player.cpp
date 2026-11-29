@@ -339,6 +339,10 @@ void Player::carryMolly(bool carry){
     }
 }
 
+bool Player::carryingMolly(){
+    return molly != nullptr;
+}
+
 void Player::getSick(){
     sick = true;
     auto pal = sprite.palette();

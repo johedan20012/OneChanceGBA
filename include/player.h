@@ -116,6 +116,7 @@ public:
     void setUseLightBathroomDay4(bool use);
 
     void carryMolly(bool carry = false);
+    bool carryingMolly();
 
     void getSick();
 
