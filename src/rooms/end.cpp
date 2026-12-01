@@ -6,6 +6,7 @@
 
 #include "bn_regular_bg_items_bg_end_4.h" // Ends: 4
 #include "bn_regular_bg_items_bg_park_2c.h" // Ends: 1
+#include "bn_regular_bg_items_bg_park_2d.h" // Ends: 5
 #include "bn_regular_bg_items_bg_work_lab_b.h" // Ends: 2
 #include "bn_regular_bg_items_bg_work_roof_c.h" // Ends: 3
 
@@ -33,7 +34,10 @@ Room(bn::regular_bg_items::bg_end_4.create_bg(8,48),bn::fixed_rect(0,0,240,160),
         bg->set_item(bn::regular_bg_items::bg_work_roof_c);
         snow_particles = bn::make_unique<SnowParticles>(global_var,player,ROOF_IN_AREAS,ROOF_OUT_AREAS,bn::sprite_palette_items::roof_snow_particle,false);
         break;
-    
+    case 5:
+        bg->set_item(bn::regular_bg_items::bg_park_2d);
+        snow_particles = bn::make_unique<SnowParticles>(global_var,player,PARK2_IN_AREAS,PARK2_OUT_AREAS,bn::sprite_palette_items::park1_snow_particle,false);
+        break;
     default:
         break;
     }

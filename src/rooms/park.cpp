@@ -78,7 +78,15 @@ void Park::load2Day5(){
 
 void Park::load2Day6(){
     exits.clear();
-    global_var.saveEndType(1);
+    switch(Room::variant){
+    case 6:
+    case 14: // F,N variant
+        global_var.saveEndType(5);
+        break;
+    default:
+        global_var.saveEndType(1);
+        break;
+    }
     second_room = true;
     bg->set_item(bn::regular_bg_items::bg_park_2b);
     player.setPos(-98,44);
