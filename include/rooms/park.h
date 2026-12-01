@@ -5,7 +5,7 @@
 
 #include "room.h"
 #include "timer.h"
-#include "johnSitPark.h"
+#include "animation.h"
 #include "dialogTrigger.h"
 #include "snowParticles.h"
 #include "globalVariables.h"
@@ -21,7 +21,7 @@ private:
     bool showing_graveyard = false;
     bn::unique_ptr<Timer> timer;
     DialogTrigger* molly_dialog;
-    bn::unique_ptr<JohnSitPark> john_animation;
+    bn::unique_ptr<Animation> john_animation;
     int second_room_state = 0;
     
     void loadDay6();

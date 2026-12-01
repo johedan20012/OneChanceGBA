@@ -7,10 +7,13 @@
 #include "bn_regular_bg_items_bg_park_2.h"
 #include "bn_regular_bg_items_bg_park_2b.h"
 #include "bn_regular_bg_items_bg_park_2c.h"
+#include "bn_regular_bg_items_bg_park_2d.h"
 #include "bn_regular_bg_items_bg_graveyard.h"
 #include "bn_regular_bg_items_bg_bottom_text_b.h"
 
 #include "snowData.h"
+#include "johnSitPark.h"
+#include "johnMollySitPark.h"
 
 namespace game{
 Park::Park(Player& _player,GlobalVariables &_global_var):
@@ -51,12 +54,14 @@ void Park::loadDay6(){
     case 3:
     case 4:
     case 5:
+    case 6:
     case 9:
     case 10:
     case 11:
     case 12:
     case 13:
-    default: // A,B,C,D,E,I,J,K,L,M variant
+    case 14:
+    default: // A,B,C,D,E,F,I,J,K,L,M,N variant
         player.carryMolly(true);
         break;
     }
@@ -120,15 +125,21 @@ bn::optional<RoomExit> Park::update2Day5(){
 }
 
 bn::optional<RoomExit> Park::update2Day6(){
-    player.update();
-
     switch(second_room_state){
     case 0:
         player.update();
 
         if(player.getPos().x() >= bn::fixed{38}){
             second_room_state = 1;
-            john_animation = bn::make_unique<JohnSitPark>(bn::fixed_point{39,44});
+            switch(Room::variant){
+            case 6:
+            case 14: // F,N variant
+                john_animation = bn::make_unique<JohnMollySitPark>(bn::fixed_point{39,44});
+                break;
+            default:
+                john_animation = bn::make_unique<JohnSitPark>(bn::fixed_point{39,44});
+                break;
+            }
             player.setVisible(false);
         }
         break;
@@ -138,7 +149,15 @@ bn::optional<RoomExit> Park::update2Day6(){
             if(john_animation->isFinished()){
                 second_room_state = 2;
                 john_animation.reset();
-                bg->set_item(bn::regular_bg_items::bg_park_2c);
+                switch(Room::variant){
+                case 6:
+                case 14: // F,N variant
+                    bg->set_item(bn::regular_bg_items::bg_park_2d);
+                    break;
+                default:
+                    bg->set_item(bn::regular_bg_items::bg_park_2c);
+                    break;
+                }
             }
         }
     default:
@@ -160,6 +179,9 @@ bn::optional<RoomExit> Park::update(){
 
     if(global_var.currentDay() == 6){
         switch(Room::variant){
+        case 6:
+        case 14: // F,N variant
+            break;
         case 2:
         case 3:
         case 4:

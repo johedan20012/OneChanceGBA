@@ -1,5 +1,6 @@
 #include "workLobby.h"
 
+#include "bn_sprite_items_molly.h"
 #include "bn_sprite_items_work_people.h"
 
 #include "bn_regular_bg_items_bg_work_lobby.h"
@@ -113,6 +114,11 @@ void WorkLobby::loadDay6(){
     bg->set_item(bn::regular_bg_items::bg_work_lobby_e);
 
     switch(Room::variant){
+    case 6:
+    case 14: // F,N variant
+        player.setHflip(true);
+        npcs.push_back(bn::sprite_items::molly.create_sprite(-76,31,2));
+        break;
     case 2:
     case 3:
     case 4:
@@ -144,12 +150,14 @@ bn::optional<RoomExit> WorkLobby::update(){
         case 3:
         case 4:
         case 5:
+        case 6:
         case 9:
         case 10:
         case 11:
         case 12:
         case 13:
-        default: // A,B,C,D,E,I,J,K,L,M variant
+        case 14:
+        default: // A,B,C,D,E,F,I,J,K,L,M,N variant
             if(bn::keypad::left_pressed() || bn::keypad::right_pressed()) player.carryMolly(false);
             break;
         }
