@@ -124,9 +124,11 @@ void HouseBathroom::loadDay6(){
     case 5:
     case 6:
     case 7:
+    case 8:
     case 13:
     case 14:
-    case 15: // E,F,G,M,N,O variant
+    case 15:
+    case 16: // E,F,G,H,M,N,O,P variant
         bg->set_item(bn::regular_bg_items::bg_house_4_d);
         break;
     default:

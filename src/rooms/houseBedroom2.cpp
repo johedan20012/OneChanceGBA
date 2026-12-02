@@ -148,25 +148,7 @@ void HouseBedroom2::loadDay5(){
 void HouseBedroom2::loadDay6(){
     molly.setVisibility(false);
     teddy_bear.set_visible(false);
-
-    switch(Room::variant){
-    case 2:
-    case 3:
-    case 4:
-    case 5:
-    case 6:
-    case 7:
-    case 9:
-    case 10:
-    case 11:
-    case 12:
-    case 13:
-    case 14:
-    case 15:
-    default: // A,B,C,D,E,F,G,I,J,K,L,M,N,O variant
-        bg->set_item(bn::regular_bg_items::bg_house_3_i);
-        break;
-    }
+    bg->set_item(bn::regular_bg_items::bg_house_3_i);
 }
 
 bn::optional<RoomExit> HouseBedroom2::update(){

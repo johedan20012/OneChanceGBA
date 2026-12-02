@@ -141,7 +141,9 @@ void HouseHall::loadDay6(){
 
     switch(Room::variant){
     case 6:
-    case 14: // F,N variant
+    case 8:
+    case 14:
+    case 16: // F,H,N,P variant
         bg->set_item(bn::regular_bg_items::bg_house_2j);
         if(player.carryingMolly()) break;
         npc = bn::sprite_items::molly.create_sprite(-42,41,1);
@@ -158,13 +160,6 @@ void HouseHall::loadDay6(){
     case 15: // E,G,M,O variant
         bg->set_item(bn::regular_bg_items::bg_house_2j);
         break;
-    case 2:
-    case 3:
-    case 4:
-    case 9:
-    case 10:
-    case 11:
-    case 12:
     default: // A,B,C,D,I,J,K,L variant
         bg->set_item(bn::regular_bg_items::bg_house_2i);
         break;

@@ -205,24 +205,7 @@ void HouseBedroom1::loadDay6(){
     player.getSick();
     player_reflexion.set_palette(player.getPalettePtr());
 
-    switch (Room::variant){
-    case 2:
-    case 3:
-    case 4:
-    case 5:
-    case 6:
-    case 7:
-    case 9:
-    case 10:
-    case 11:
-    case 12:
-    case 13:
-    case 14:
-    case 15:
-    default: // A,B,C,D,E,F,G,I,J,K,L,M,N,O variant
-        bg->set_item(bn::regular_bg_items::bg_house_1i);
-        break;
-    }
+    bg->set_item(bn::regular_bg_items::bg_house_1i);
 
     white_lab_coat.set_rotation_angle(90);
     white_lab_coat.set_position(bn::fixed_point(23,48));
