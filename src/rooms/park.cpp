@@ -55,13 +55,15 @@ void Park::loadDay6(){
     case 4:
     case 5:
     case 6:
+    case 7:
     case 9:
     case 10:
     case 11:
     case 12:
     case 13:
     case 14:
-    default: // A,B,C,D,E,F,I,J,K,L,M,N variant
+    case 15:
+    default: // A,B,C,D,E,F,G,I,J,K,L,M,N,O variant
         player.carryMolly(true);
         break;
     }
@@ -194,12 +196,14 @@ bn::optional<RoomExit> Park::update(){
         case 3:
         case 4:
         case 5:
+        case 7:
         case 9:
         case 10:
         case 11:
         case 12:
         case 13:
-        default: // A,B,C,D,E,I,J,K,L,M variant
+        case 15:
+        default: // A,B,C,D,E,G,I,J,K,L,M,O variant
             if(bn::keypad::left_pressed() || bn::keypad::right_pressed()) player.carryMolly(false);
             break;
         }
