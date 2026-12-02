@@ -153,7 +153,9 @@ void HouseHall::loadDay6(){
         }
         break;
     case 5:
-    case 13: // E,M variant
+    case 7:
+    case 13:
+    case 15: // E,G,M,O variant
         bg->set_item(bn::regular_bg_items::bg_house_2j);
         break;
     case 2:
