@@ -113,27 +113,18 @@ void WorkLobby::loadDay5(){
 void WorkLobby::loadDay6(){
     bg->set_item(bn::regular_bg_items::bg_work_lobby_e);
 
+    player.carryMolly(true);
+    player.setHflip(true);
+
     switch(Room::variant){
     case 6:
-    case 14: // F,N variant
+    case 8:
+    case 14:
+    case 16: // F,H,N,P variant
         player.setHflip(true);
         npcs.push_back(bn::sprite_items::molly.create_sprite(-76,31,2));
         break;
-    case 2:
-    case 3:
-    case 4:
-    case 5:
-    case 7:
-    case 9:
-    case 10:
-    case 11:
-    case 12:
-    case 13:
-    case 15:
-    default: // A,B,C,D,E,G,I,J,K,L,M,O variant
-        player.carryMolly(true);
-        player.setHflip(true);
-        break;
+    default: break;
     }
 }
 
@@ -146,26 +137,7 @@ bn::optional<RoomExit> WorkLobby::update(){
 
     if(npcs.size() > 0) npcs[0].checkDialog(player.boundaries());
 
-    if(global_var.currentDay() == 6){
-        switch(Room::variant){
-        case 2:
-        case 3:
-        case 4:
-        case 5:
-        case 6:
-        case 7:
-        case 9:
-        case 10:
-        case 11:
-        case 12:
-        case 13:
-        case 14:
-        case 15:
-        default: // A,B,C,D,E,F,G,I,J,K,L,M,N,O variant
-            if(bn::keypad::left_pressed() || bn::keypad::right_pressed()) player.carryMolly(false);
-            break;
-        }
-    }
+    if(global_var.currentDay() == 6 && (bn::keypad::left_pressed() || bn::keypad::right_pressed())) player.carryMolly(false);
 
     Room::update();
     Room::updateExitsInfo();

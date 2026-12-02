@@ -44,29 +44,10 @@ Park::~Park(){
 }
 
 void Park::loadDay6(){
-    // A,I variant
     bg->set_item(bn::regular_bg_items::bg_park_1b);
     snow_particles = bn::make_unique<SnowParticles>(global_var,player,PARK1_IN_AREAS,PARK1_OUT_AREAS,bn::sprite_palette_items::park1_snow_particle,true);    
     player.setMovementBox(bn::fixed_rect(46,0,300,160));
-
-    switch(Room::variant){
-    case 2:
-    case 3:
-    case 4:
-    case 5:
-    case 6:
-    case 7:
-    case 9:
-    case 10:
-    case 11:
-    case 12:
-    case 13:
-    case 14:
-    case 15:
-    default: // A,B,C,D,E,F,G,I,J,K,L,M,N,O variant
-        player.carryMolly(true);
-        break;
-    }
+    player.carryMolly(true);
 }
 
 void Park::load2Day5(){
@@ -82,7 +63,9 @@ void Park::load2Day6(){
     exits.clear();
     switch(Room::variant){
     case 6:
-    case 14: // F,N variant
+    case 8:
+    case 14:
+    case 16: // F,H,N,P variant
         global_var.saveEndType(5);
         break;
     default:
@@ -143,7 +126,9 @@ bn::optional<RoomExit> Park::update2Day6(){
             second_room_state = 1;
             switch(Room::variant){
             case 6:
-            case 14: // F,N variant
+            case 8:
+            case 14:
+            case 16: // F,H,N,P variant
                 john_animation = bn::make_unique<JohnMollySitPark>(bn::fixed_point{39,44});
                 break;
             default:
@@ -161,7 +146,9 @@ bn::optional<RoomExit> Park::update2Day6(){
                 john_animation.reset();
                 switch(Room::variant){
                 case 6:
-                case 14: // F,N variant
+                case 8:
+                case 14:
+                case 16: // F,H,N,P variant
                     bg->set_item(bn::regular_bg_items::bg_park_2d);
                     break;
                 default:
@@ -189,9 +176,7 @@ bn::optional<RoomExit> Park::update(){
 
     if(global_var.currentDay() == 6){
         switch(Room::variant){
-        case 6:
-        case 14: // F,N variant
-            break;
+        case 1:
         case 2:
         case 3:
         case 4:
@@ -202,10 +187,10 @@ bn::optional<RoomExit> Park::update(){
         case 11:
         case 12:
         case 13:
-        case 15:
-        default: // A,B,C,D,E,G,I,J,K,L,M,O variant
+        case 15: // A,B,C,D,E,G,I,J,K,L,M,O variant
             if(bn::keypad::left_pressed() || bn::keypad::right_pressed()) player.carryMolly(false);
             break;
+        default: break;
         }
     }
 
