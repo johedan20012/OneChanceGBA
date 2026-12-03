@@ -12,6 +12,8 @@
 
 #include "bn_assert.h"
 
+#include "johnFindsCure.h"
+
 namespace game{
 WorkLab::WorkLab(Player& _player,GlobalVariables& _global_var):
     Room(bn::regular_bg_items::bg_work_lab.create_bg(8,48),bn::fixed_rect(0,0,240,132),_player,_global_var.getDayVariant(_global_var.currentDay())),
@@ -28,6 +30,8 @@ WorkLab::WorkLab(Player& _player,GlobalVariables& _global_var):
     player.setMovementBox(bn::fixed_rect(0,0,240,160));
 
     Room::exits.push_back(RoomExit("day_change",DIRECTION::DOOR1));
+
+    initial_dark = bn::make_unique<Timer>();
 
     switch(global_var.currentDay()){
         case 3:
@@ -48,13 +52,11 @@ WorkLab::WorkLab(Player& _player,GlobalVariables& _global_var):
             break;
     }
 
-    initial_dark = bn::make_unique<Timer>();
-
-    setVisibility(false);
+    if(global_var.currentDay() != 6) setVisibility(false);
 }
 
 void WorkLab::setVisibility(bool visibility){
-    bg->set_visible(visibility);
+    if(bg) bg->set_visible(visibility);
     bg_paper->set_visible(visibility);
 
     for(auto& npc : npcs){
@@ -120,7 +122,18 @@ void WorkLab::loadDay5(){
 }
 
 void WorkLab::loadDay6(){
-    // A,I variant
+    if(Room::variant == 16){ // P variant
+        animation = bn::make_unique<JohnFindsCure>();
+        bg.reset();
+        bg_paper->set_visible(true);
+        initial_dark.reset();
+        pc_screen.set_visible(false);
+        player.setVisible(false);
+        npcs.clear();
+        global_var.saveEndType(6);   
+        return;
+    }
+    // A,B,C,D,E,F,G,H,I,J,K,L,M,N,O variant
     bg->set_item(bn::regular_bg_items::bg_work_lab_b);
     dark_frames = 44;
     john_eyes = bn::make_unique<bn::sprite_ptr>(bn::sprite_items::john_eyes.create_sprite(74,18));
@@ -136,6 +149,11 @@ void WorkLab::loadDay6(){
 }
 
 bn::optional<RoomExit> WorkLab::update(){
+    if(animation){
+        animation->update();
+        return bn::nullopt;
+    }
+
     if(initial_dark && initial_dark->elapsedFrames() >= dark_frames){
         setVisibility(true);
         end_room = bn::make_unique<Timer>();

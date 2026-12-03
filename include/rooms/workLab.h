@@ -10,6 +10,7 @@
 #include "npc.h"
 #include "room.h"
 #include "timer.h"
+#include "animation.h"
 #include "globalVariables.h"
 
 namespace game{
@@ -22,6 +23,8 @@ private:
     bn::sprite_ptr pc_screen;
     bn::unique_ptr<bn::sprite_ptr> john_eyes;
     bn::unique_ptr<bn::sprite_palette_ptr> john_eyes_pal;
+
+    bn::unique_ptr<Animation> animation;
 
     GlobalVariables& global_var;
 
